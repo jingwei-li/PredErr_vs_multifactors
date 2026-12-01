@@ -8,8 +8,8 @@
 DIR="$( cd "$(dirname "$0")" >/dev/null 2>&1 ; pwd -P )"
 REPO_DIR=$(dirname $DIR)
 
-data_dir=/data/project/parcellate_ABCD_preprocessed/data/datasets_repo/original/hcp/hcp_development
-subj_ls=/data/project/predict_stereotype/results/HCP-D/lists/sublist_allbehavior.csv
+data_dir=/data/project/predict_stereotype/data/datasets_repo/original/hcp/hcp_development
+subj_ls=/data/project/predict_stereotype/lists/HCP-D_allRun.csv
 outdir=
 outbase_suffix=
 

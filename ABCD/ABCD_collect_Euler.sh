@@ -7,7 +7,7 @@
 
 DIR="$( cd "$(dirname "$0")" >/dev/null 2>&1 ; pwd -P )"
 
-data_dir=/data/project/parcellate_ABCD_preprocessed/data/ABCD_freesurfer
+data_dir=/data/project/predict_stereotype/data/ABCD_freesurfer
 subj_ls=/data/project/predict_stereotype/results/ABCD/lists/sublist_allbehavior.csv
 outdir=
 outbase_suffix=
@@ -20,6 +20,8 @@ main() {
     touch $lh_out
     touch $rh_out
     for s in $subjects; do
+        datalad get -d $data_dir -n $data_dir/$s
+        
         stats_in="$data_dir/$s/stats/aseg.stats"
         datalad get -d $data_dir/$s $stats_in
 

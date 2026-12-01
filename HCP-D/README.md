@@ -15,7 +15,7 @@ RSFC computed in the mpp project:
 datalad clone git@gin.g-node.org:/jadecci/multimodal_features.git
 ```
 
-### Extract features/confounds
+### Scan-related individual characteristics
 
 1. DVARS
 
@@ -44,22 +44,23 @@ python3 HCP-D_collect_FD.py ${proj_dir}/results/HCP-D/lists/FD.allsub.txt \
 python3 HCP-D_collect_ICV.sh -outdir ${proj_dir}/results/HCP-D/lists -outbase_suffix allsub
 ```
 
-4. Confounds: age, sex, site, education (saved together with DVARS, FD, and ICV)
-
-```bash
-python3 HCP-D_extract_targets_confounds.py \
-    --in_dir ${proj_dir}/data/datasets_repo/original/hcp/hcp_development/phenotype \
-    --sub_list ${proj_dir}/lists/HCP-D_allRun.csv \
-    --ICV_txt ${proj_dir}/results/HCP-D/lists/ICV.allsub.txt \
-    --FD_txt ${proj_dir}/results/HCP-D/lists/FD.allsub.txt \
-    --DV_txt ${proj_dir}/results/HCP-D/lists/DV.allsub.txt \
-    --psy_csv ${proj_dir}/scripts/PredErr_vs_multifactors/HCP-D/lists/behavior_names.csv \
-    --colloq_csv ${proj_dir}/scripts/PredErr_vs_multifactors/HCP-D/lists/colloquial_names.csv \
-    --out_dir ${proj_dir}/results/HCP-D/lists
-```
-
-5. Euler characteristics
+4. Euler characteristics
 
 ```bash
 ./HCP-D_collect_Euler.sh -outdir ${proj_dir}/results/HCP-D/lists -outbase_suffix allsub
+```
+
+### Prepare behavioral data
+
+```bash
+python3 HCP-D_collect_pheno_conf.py \
+    --in_dir ${proj_dir}/data/datasets_repo/original/hcp/hcp_development/phenotype \
+    --sub_list ${proj_dir}/lists/HCP-D_allRun.csv \
+    --psy_csv ${proj_dir}/scripts/PredErr_vs_multifactors/HCP-D/lists/behavior_names.csv \
+    --colloq_csv ${proj_dir}/scripts/PredErr_vs_multifactors/HCP-D/lists/colloquial_names.csv \    
+    --ICV_txt ${proj_dir}/results/HCP-D/lists/ICV.allsub.txt \
+    --FD_txt ${proj_dir}/results/HCP-D/lists/FD.allsub.txt \
+    --DV_txt ${proj_dir}/results/HCP-D/lists/DV.allsub.txt \
+    --euler_dir ${proj_dir}/results/HCP-D/lists \
+    --out_dir ${proj_dir}/results/HCP-D/lists
 ```

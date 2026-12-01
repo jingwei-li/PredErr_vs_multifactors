@@ -6,7 +6,7 @@ import numpy as np
 parser = argparse.ArgumentParser()
 parser.add_argument(
     '--subj_ls', help='HCP subject list.',
-    default='/data/project/predict_stereotype/results/HCP/lists/sublist_allbehavior.csv')
+    default='/data/project/predict_stereotype/lists/HCP-YA_allRun.csv')
 parser.add_argument(
     '--csv', help='FreeSurfer CSV.',
     default='/data/project/predict_stereotype/datasets/HCP_YA_csv/FreeSurfer_jingweili_6_20_2023_1200subjects.csv')

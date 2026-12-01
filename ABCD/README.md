@@ -1,11 +1,6 @@
 ## ABCD data processing
 
-Raw data:
-```bash
-datalad clone "ria+ssh://judac.fz-juelich.de/p/data1/inm7/ria-ABCD/fmriprep_outputstore#~ABCD_fMRIprep"
-```
-
-### Subject list & data extraction
+### Subject selection/exclusion
 
 1. All subjects with raw resting-state data (N = 10038) (`abcd_subjects.txt`):
 
@@ -33,31 +28,39 @@ python3 remove_Philips_subjects.py --in_ls abcd_subjects_censor_passed.txt \
     --out_ls abcd_subjects_noPhilips.txt
 ```
 
-5. Subjects with all behavior data:
+### Behavioral data preparation
+
+1. Extract all behavioral data and generate a list of subjects with all behavioral data
 
 ```bash
 python3 collect_pheno.py --pheno_dir ${inm7-superds}/original/abcd/phenotype/phenotype \
     --colloq_csv ${proj_dir}/scripts/PredErr_vs_multifactors/ABCD/lists/colloquial_names.csv \
     --sublist_txt abcd_subjects_noPhilips.txt \
+    --out_dir ${proj_dir}/results/ABCD/lists
+```
+2. Extract Euler characteristic data
+
+```bash
+./ABCD_collect_Euler.sh -outdir ${proj_dir}/results/ABCD/lists -outbase_suffix allsub
+```
+
+3. Extract all confounds and individual characteristics data
+
+```bash
+python3 collect_conf.py --pheno_dir ${inm7-superds}/original/abcd/phenotype/phenotype \
+    --sublist_txt ${proj_dir}/results/ABCD/lists/sublist_allbehavior.csv \
     --out_dir ${proj_dir}/results/ABCD/lists \
     --fs_dir ${proj_dir}/data/ABCD_freesurfer \
     --fp_dir ${proj_dir}/data/ABCD_fMRIprep/fmriprep \
     --censor_mat ${proj_dir}/results/ABCD/censor/ABCD_censor.mat
-```
+```   
 
-6. Assign subjects to site clusters
+4. Assign subjects to site clusters
 
 ```bash
 python3 site_cluster.py -- conf_csv ${proj_dir}/results/ABCD/lists/ABCD_conf.csv \
     --out_csv ${proj_dir}/results/ABCD/lists/ABCD_conf_site.csv
 ```
-
-7. Extract Euler characteristic data
-
-```bash
-./ABCD_collect_Euler.sh -outdir ${proj_dir}/results/ABCD/lists -outbase_suffix allsub
-```
-   
 
 ### Features computation
 

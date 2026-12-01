@@ -15,7 +15,7 @@ RSFC computed in the mpp project:
 datalad clone git@gin.g-node.org:/jadecci/multimodal_features.git
 ```
 
-### Extract features/confounds
+### Scan-related individual characteristics
 
 1. DVARS
 
@@ -44,23 +44,24 @@ python3 HCP_collect_FD.py ${proj_dir}/results/HCP/lists/FD.allsub.txt \
 python3 HCP_collect_ICV.sh -outdir ${proj_dir}/results/HCP/lists -outbase_suffix allsub
 ```
 
-4. Confounds: age, sex, site, education (saved together wigh DVARS, FD, and ICV)
+4. Euler characteristics
+
+```bash
+python3 HCP_collect_Euler.py
+```
+
+### Prepare behavioral data
 
 ```bash
 python3 HCP_extract_targets_confounds.py \
     --unres_csv ${proj_dir}/data/unrestricted_hcpya.csv \
     --res_csv ${proj_dir}/data/restricted_hcpya.csv \
     --sub_list ${proj_dir}/lists/HCP-YA_allRun.csv \
+    --psy_csv ${proj_dir}/scripts/PredErr_vs_multifactors/HCP/lists/behavior_names.csv \
+    --colloq_csv ${proj_dir}/scripts/PredErr_vs_multifactors/HCP/lists/colloquial_names.csv \    
     --ICV_txt ${proj_dir}/results/HCP/lists/ICV.allsub.txt \
     --FD_txt ${proj_dir}/results/HCP/lists/FD.allsub.txt \
     --DV_txt ${proj_dir}/results/HCP/lists/DV.allsub.txt \
-    --psy_csv ${proj_dir}/scripts/PredErr_vs_multifactors/HCP/lists/behavior_names.csv \
-    --colloq_csv ${proj_dir}/scripts/PredErr_vs_multifactors/HCP/lists/colloquial_names.csv \
+    --euler_dir ${proj_dir}/results/HCP/lists \
     --out_dir ${proj_dir}/results/HCP/lists
-```
-
-5. Euler characteristics
-
-```bash
-python3 HCP_collect_Euler.py
 ```
